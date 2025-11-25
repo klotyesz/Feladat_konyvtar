@@ -1,12 +1,62 @@
 ﻿<Window x:Class="Feladat_konyvtar.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Feladat_konyvtar"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Új olvasó regisztráció" Height="400" Width="400">
 
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 1. Felhasználó neve -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,5">
+            <Label Content="Név:" Width="120"/>
+            <TextBox x:Name="txtNev" Width="200"/>
+        </StackPanel>
+
+        <!-- 2. Életkor -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,5">
+            <Label Content="Életkor:" Width="120"/>
+            <TextBox x:Name="txtEletkor" Width="200"
+                     PreviewTextInput="TxtEletkor_PreviewTextInput"/>
+        </StackPanel>
+
+        <!-- 3. Kedvenc műfaj -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,5">
+            <Label Content="Kedvenc műfaj:" Width="120"/>
+            <ComboBox x:Name="cmbMufaj" Width="200">
+                <ComboBoxItem Content="Regény"/>
+                <ComboBoxItem Content="Sci-fi"/>
+                <ComboBoxItem Content="Fantasy"/>
+                <ComboBoxItem Content="Ismeretterjesztő"/>
+                <ComboBoxItem Content="Mese"/>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- 4. CheckBox-ok -->
+        <StackPanel Grid.Row="3" Orientation="Vertical" Margin="0,5">
+            <CheckBox x:Name="chkHirlevel" Content="Hírlevél feliratkozás"/>
+            <CheckBox x:Name="chkSms" Content="SMS értesítés"/>
+        </StackPanel>
+
+        <!-- 5. RadioButton-ok -->
+        <GroupBox Grid.Row="4" Header="Tagsági típus" Margin="0,5">
+            <StackPanel Orientation="Vertical">
+                <RadioButton x:Name="rbNormal" Content="Normál" IsChecked="True"/>
+                <RadioButton x:Name="rbDiak" Content="Diák"/>
+                <RadioButton x:Name="rbNyugdijas" Content="Nyugdíjas"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- 6. Mentés gomb -->
+        <Button Grid.Row="6" x:Name="btnMentes" Content="Mentés"
+                Width="100" Height="30" HorizontalAlignment="Right"
+                Click="BtnMentes_Click"/>
     </Grid>
 </Window>
